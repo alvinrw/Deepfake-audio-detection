@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeepGuard - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "surface-container-low": "#f3f4f5",
+                            "on-primary": "#ffffff",
+                            "secondary-fixed-dim": "#e9c400",
+                            "on-secondary-fixed-variant": "#544600",
+                            "outline-variant": "#c3c5d9",
+                            "primary-fixed-dim": "#b7c4ff",
+                            "primary-fixed": "#dde1ff",
+                            "on-primary-fixed": "#001452",
+                            "on-background": "#191c1d",
+                            "on-error": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "surface-variant": "#e1e3e4",
+                            "inverse-surface": "#2e3132",
+                            "on-secondary": "#ffffff",
+                            "tertiary-fixed-dim": "#bfc6dc",
+                            "surface-container-highest": "#e1e3e4",
+                            "on-tertiary-fixed-variant": "#3f4759",
+                            "inverse-primary": "#b7c4ff",
+                            "tertiary-container": "#5e6679",
+                            "surface-bright": "#f8f9fa",
+                            "on-primary-container": "#dfe3ff",
+                            "surface-dim": "#d9dadb",
+                            "on-surface-variant": "#434656",
+                            "surface": "#f8f9fa",
+                            "tertiary": "#464e60",
+                            "error": "#ba1a1a",
+                            "error-container": "#ffdad6",
+                            "primary": "#003ec7",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-high": "#e7e8e9",
+                            "on-primary-fixed-variant": "#0038b6",
+                            "on-tertiary-container": "#dde4fb",
+                            "on-surface": "#191c1d",
+                            "tertiary-fixed": "#dbe2f9",
+                            "surface-tint": "#004ced",
+                            "on-tertiary-fixed": "#141b2c",
+                            "on-secondary-container": "#6f5c00",
+                            "primary-container": "#0052ff",
+                            "surface-container": "#edeeef",
+                            "on-secondary-fixed": "#221b00",
+                            "background": "#f8f9fa",
+                            "outline": "#737688",
+                            "secondary-fixed": "#ffe170",
+                            "secondary-container": "#fdd400",
+                            "secondary": "#705d00",
+                            "surface-container-lowest": "#ffffff",
+                            "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "margin-mobile": "20px",
+                            "container-max": "1280px",
+                            "gutter": "24px",
+                            "margin-desktop": "40px",
+                            "base": "8px"
+                    },
+                    "fontFamily": {
+                            "headline-md": ["Hanken Grotesk"],
+                            "label-md": ["Geist"],
+                            "body-sm": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "headline-lg-mobile": ["Hanken Grotesk"],
+                            "display-lg": ["Hanken Grotesk"],
+                            "body-md": ["Inter"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .ambient-shadow { box-shadow: 0 4px 24px rgba(0, 82, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky flex justify-between items-center px-margin-mobile h-16 bg-surface-container-lowest border-b border-outline-variant z-40 transition-colors">
+<div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">DeepGuard</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden cursor-pointer active:opacity-70 transition-opacity flex-shrink-0">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate analyst with a serious, observant expression. They are wearing a sharp, minimalist dark blazer over a white shirt. The background is a clean, bright, clinical white studio setting with soft, even lighting, reflecting a highly technical and modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMhWIm3VhZHM6afCeExhIfVGJhH4yK5er24h4cuH1J8k4XtccUdY0bZtI4I4HbdI1LZlKvxcfLjkdntHkh_a8MtpSyafrcitLSffG416kp5-6Je-tKxAt_V_XWpKHVCVDQbKgtqLFOSK6Nu6bsBode2zT0pieV9YfyXQH2-1-zmYnw75hVeOHoNi8A915CampfHGZVLS0CRCbY4vOuHU4KZ65dPaeUvms1bXDrBiSk-_0KNa_gxgZfwUq7YDuHxptHj_miIGxmG1I"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile py-6 pb-28 flex flex-col gap-6">
+<!-- Profile Overview Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col md:flex-row md:items-center gap-5 ambient-shadow">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-16 h-16 rounded-full border border-surface-container-highest overflow-hidden flex-shrink-0">
+<img alt="User Profile Details" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate analyst with a serious, observant expression. They are wearing a sharp, minimalist dark blazer over a white shirt. The background is a clean, bright, clinical white studio setting with soft, even lighting, reflecting a highly technical and modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAa8tvDQ8rG_sRt_vUx5ehb-Stlk1rTLms_j0H4mDZdpWD1vZXNOMAix2Gli8l5CeK1E0CqpMzySvpYsLOMFltpgNaWaFPQwKIO37rlUkJniWZp2UIcu6BKWwsGYJFrsEcO480GWp1ycw0SN3X4mASGi4dLNH6mK6EhWG4Y1XnDJgBMmsEhFFcqe4FoDz0SWCiK5QppE5I3XY98pMi4DsCsgYOyEll-o_rVGBNLbKXjnOjF9rYPNLF1TEHowtBC0Z-kzORroTy5GM"/>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface md:font-headline-lg md:text-headline-lg">Dr. Elias Thorne</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Lead Verification Analyst</p>
+</div>
+</div>
+<button class="w-full md:w-auto px-6 py-2.5 rounded-lg border border-outline-variant bg-transparent font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors text-center">
+                Manage Profile
+            </button>
+</section>
+<!-- High-End Settings Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- AI Model Preferences Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 ambient-shadow hover:border-primary/50 transition-colors cursor-pointer group flex flex-col justify-between min-h-[140px]">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">AI Model Preferences</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Configure detection sensitivity, baseline neural networks, and historical media analysis depth.</p>
+</div>
+</div>
+</div>
+<!-- Account Security Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 ambient-shadow hover:border-primary/50 transition-colors cursor-pointer group flex flex-col justify-between min-h-[140px]">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Account Security</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Manage access credentials, multi-factor authentication, and review active session logs.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Linear Settings Group -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col overflow-hidden ambient-shadow mt-2">
+<!-- Language -->
+<div class="flex items-center justify-between p-5 border-b border-surface-container-low hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="language">language</span>
+<span class="font-body-md text-body-md text-on-surface">Language</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">English (US)</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Dark Mode Toggle -->
+<div class="flex items-center justify-between p-5 border-b border-surface-container-low hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="light_mode">light_mode</span>
+<div>
+<span class="font-body-md text-body-md text-on-surface block">Dark Mode</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Currently using Light theme</span>
+</div>
+</div>
+<!-- Custom minimal toggle -->
+<button aria-label="Toggle Dark Mode" class="w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant relative transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full absolute top-[3px] left-[3px] shadow-sm transition-transform border border-outline-variant/50"></div>
+</button>
+</div>
+<!-- Tentang DeepGuard -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="info">info</span>
+<span class="font-body-md text-body-md text-on-surface">Tentang DeepGuard</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Logout Action -->
+<button class="mt-4 w-full py-3.5 rounded-xl border border-error/20 bg-error-container/10 flex items-center justify-center gap-2 hover:bg-error-container/20 transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-error" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md text-error">Secure Logout</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest border-t border-outline-variant">
+<!-- Beranda (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-base py-1 hover:bg-surface-container-high transition-all active:scale-95 cursor-pointer w-20">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Beranda</span>
+</div>
+<!-- Deteksi (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-base py-1 hover:bg-surface-container-high transition-all active:scale-95 cursor-pointer w-20">
+<span class="material-symbols-outlined" data-icon="document_scanner">document_scanner</span>
+<span class="font-label-sm text-label-sm mt-1">Deteksi</span>
+</div>
+<!-- Setelan (Active) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-base py-1 transition-all active:scale-95 cursor-pointer w-20">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-1">Setelan</span>
+</div>
+</nav>
+</body></html>

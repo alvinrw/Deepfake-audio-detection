@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeepGuard - Hasil Analisis</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container-high": "#222a3d",
+                    "inverse-on-surface": "#283044",
+                    "on-primary-fixed": "#001f24",
+                    "primary-container": "#00e5ff",
+                    "on-secondary": "#003824",
+                    "on-secondary-fixed": "#002113",
+                    "on-surface": "#dae2fd",
+                    "inverse-surface": "#dae2fd",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "on-tertiary": "#67001b",
+                    "error-container": "#93000a",
+                    "primary": "#c3f5ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#9cf0ff",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "inverse-primary": "#006875",
+                    "tertiary-container": "#ffc1c4",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary": "#ffe7e8",
+                    "on-surface-variant": "#bac9cc",
+                    "surface-bright": "#31394d",
+                    "background": "#0b1326",
+                    "on-secondary-container": "#00311f",
+                    "primary-fixed-dim": "#00daf3",
+                    "on-primary-fixed-variant": "#004f58",
+                    "surface-variant": "#2d3449",
+                    "secondary": "#4edea3",
+                    "outline-variant": "#3b494c",
+                    "on-tertiary-container": "#b40036",
+                    "error": "#ffb4ab",
+                    "on-primary": "#00363d",
+                    "surface-container-low": "#131b2e",
+                    "surface-container-highest": "#2d3449",
+                    "surface-tint": "#00daf3",
+                    "surface-container": "#171f33",
+                    "on-background": "#dae2fd",
+                    "on-primary-container": "#00626e",
+                    "outline": "#849396",
+                    "surface": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "secondary-container": "#00a572",
+                    "surface-dim": "#0b1326",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#40000d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "section-gap": "40px",
+                    "gutter": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom animations for the cyber-security aesthetic */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(111,251,190,0.6)); }
+            50% { opacity: 0.8; filter: drop-shadow(0 0 20px rgba(111,251,190,0.9)); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes dash-fill {
+            from { stroke-dashoffset: 282.7; }
+            to { stroke-dashoffset: 5.65; /* representing 98% */ }
+        }
+        .animate-dash {
+            stroke-dasharray: 282.7;
+            animation: dash-fill 1.5s ease-out forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Glow -->
+<div class="fixed top-1/4 left-1/2 -translate-x-1/2 w-[80vw] max-w-[500px] h-[80vw] max-h-[500px] bg-secondary-fixed/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary">DeepGuard</h1>
+</div>
+<button class="flex items-center justify-center p-1 rounded-full text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-[104px] pb-[80px] px-container-padding flex flex-col items-center w-full max-w-lg mx-auto">
+<!-- Status Header -->
+<div class="w-full text-center mb-8">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">HASIL ANALISIS FORENSIK</p>
+<h2 class="font-title-md text-title-md text-on-surface">Pemindaian Selesai</h2>
+</div>
+<!-- Big Circular Gauge Card (Glassmorphism) -->
+<div class="w-full relative flex flex-col items-center justify-center p-8 bg-surface-container-highest/30 backdrop-blur-2xl border border-white/10 rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.4)] mb-section-gap">
+<!-- Inner subtle glow for the card -->
+<div class="absolute inset-0 rounded-[2rem] shadow-[inset_0_0_40px_rgba(111,251,190,0.05)] pointer-events-none"></div>
+<div class="relative w-56 h-56 flex items-center justify-center">
+<!-- SVG Gauge -->
+<svg class="w-full h-full transform -rotate-90 drop-shadow-xl" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle class="text-surface-variant/50" cx="50" cy="50" fill="transparent" r="45" stroke="currentColor" stroke-width="4"></circle>
+<!-- Progress Bar (98%) -->
+<circle class="text-secondary-fixed animate-dash animate-pulse-glow" cx="50" cy="50" fill="transparent" r="45" stroke="currentColor" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<!-- Center Content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-on-surface font-bold tracking-tighter tabular-nums" id="score-counter">98<span class="text-3xl text-secondary-fixed/80">%</span></span>
+<div class="flex items-center gap-1.5 mt-1 bg-secondary-fixed/10 px-3 py-1 rounded-full border border-secondary-fixed/20">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed tracking-widest">AUTENTIK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Details (Bento Grid) -->
+<div class="w-full grid grid-cols-2 gap-gutter mb-section-gap">
+<!-- Latensi -->
+<div class="bg-surface-container-low/60 backdrop-blur-md border border-outline-variant/30 p-4 rounded-xl flex flex-col gap-2 hover:bg-surface-container-highest/60 transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span class="font-label-caps text-label-caps">LATENSI</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">1.2<span class="text-sm text-on-surface-variant ml-0.5">s</span></div>
+</div>
+<!-- Model AI -->
+<div class="bg-surface-container-low/60 backdrop-blur-md border border-outline-variant/30 p-4 rounded-xl flex flex-col gap-2 hover:bg-surface-container-highest/60 transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+<span class="font-label-caps text-label-caps">MODEL AI</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface truncate">DeepGuard v4</div>
+</div>
+<!-- Resolusi -->
+<div class="bg-surface-container-low/60 backdrop-blur-md border border-outline-variant/30 p-4 rounded-xl flex flex-col gap-2 hover:bg-surface-container-highest/60 transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">aspect_ratio</span>
+<span class="font-label-caps text-label-caps">RESOLUSI</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">1080p</div>
+</div>
+<!-- Kepercayaan -->
+<div class="bg-surface-container-low/60 backdrop-blur-md border border-outline-variant/30 p-4 rounded-xl flex flex-col gap-2 hover:bg-surface-container-highest/60 transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="font-label-caps text-label-caps">KEPERCAYAAN</span>
+</div>
+<div class="font-title-md text-title-md text-secondary-fixed">Tinggi</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="w-full flex flex-col gap-4">
+<button class="w-full group flex items-center justify-center gap-2 py-4 rounded-xl bg-primary-container text-on-primary-container font-body-lg font-bold shadow-[0_0_20px_rgba(0,229,255,0.15)] hover:shadow-[0_0_30px_rgba(0,229,255,0.3)] hover:bg-primary transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">document_scanner</span>
+                Scan Baru
+            </button>
+<button class="w-full flex items-center justify-center gap-2 py-4 rounded-xl border border-outline-variant text-primary font-body-lg hover:bg-surface-container-highest/50 transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">share</span>
+                Bagikan Laporan
+            </button>
+</div>
+</main>
+<!-- Lightweight JS for counter animation -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const counter = document.getElementById('score-counter');
+            let current = 0;
+            const target = 98;
+            const duration = 1500; // ms
+            const increment = target / (duration / 16); // 60fps approx
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    counter.innerHTML = `${Math.floor(current)}<span class="text-3xl text-secondary-fixed/80">%</span>`;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerHTML = `${target}<span class="text-3xl text-secondary-fixed/80">%</span>`;
+                }
+            };
+
+            // Start animation slightly after load for effect
+            setTimeout(() => {
+                requestAnimationFrame(updateCounter);
+            }, 300);
+        });
+    </script>
+</body></html>

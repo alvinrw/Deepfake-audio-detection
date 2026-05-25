@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeepGuard - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-secondary-fixed-variant": "#544600",
+                        "outline-variant": "#c3c5d9",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-fixed": "#001452",
+                        "on-background": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bfc6dc",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#3f4759",
+                        "inverse-primary": "#b7c4ff",
+                        "tertiary-container": "#5e6679",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-container": "#dfe3ff",
+                        "surface-dim": "#d9dadb",
+                        "on-surface-variant": "#434656",
+                        "surface": "#f8f9fa",
+                        "tertiary": "#464e60",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary": "#003ec7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "on-tertiary-container": "#dde4fb",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#dbe2f9",
+                        "surface-tint": "#004ced",
+                        "on-tertiary-fixed": "#141b2c",
+                        "on-secondary-container": "#6f5c00",
+                        "primary-container": "#0052ff",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#221b00",
+                        "background": "#f8f9fa",
+                        "outline": "#737688",
+                        "secondary-fixed": "#ffe170",
+                        "secondary-container": "#fdd400",
+                        "secondary": "#705d00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-md": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle ambient shadow for high-end feel */
+        .ambient-shadow {
+            box-shadow: 0 4px 24px rgba(0, 82, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative Top Graphic -->
+<div class="absolute top-0 w-full h-[353px] bg-surface-container-low/50 z-0 flex items-start justify-center overflow-hidden">
+<img alt="Audio wave abstract" class="w-full h-full object-cover opacity-30 mix-blend-multiply" data-alt="A pristine, high-key abstract visualization of digital audio waves transforming into clean geometric data structures. The composition is highly minimalist, featuring a pure white background with subtle, layered ambient shadows. Delicate, razor-thin lines of vibrant electric blue and muted gold intersect, representing precision analysis and security. The overall aesthetic is clinical, sophisticated, and laboratory-grade, perfectly suited for a modern enterprise software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAxzJbF1X-LaYHLjGLM6uEo5NNGktSXXoW-FjysVvOOabdz4CdJNr2KME6727y2HZ3TemxfsAjKnbbSI-kvZFpkUwCQO0MKqun6MHP6I7tpncNI7rVB5GBKT0eJUgh4OQfgJsywiK-SEgqB-5BR0T1CvJKN6Na2MHYEmYdB9p__UzPIdm_Vgcs1Mx0VGEVAhA-QYcEbXoV8-V1Eu_dmlOkVOIcPljHPi9jOoaY2r137e0k_87_BTAnk_JNx2fPM178tiPP0VjeEGA"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container-lowest"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[420px] px-margin-mobile md:px-0 z-10 flex flex-col gap-12 mt-12">
+<!-- Brand & Messaging Header -->
+<header class="flex flex-col items-center text-center gap-6">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest border border-outline-variant flex items-center justify-center ambient-shadow mb-2">
+<span class="material-symbols-outlined filled text-primary text-[32px]">shield</span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface tracking-tight">
+                    DeepGuard
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] mx-auto">
+                    Keamanan Audio Masa Depan
+                </p>
+</div>
+</header>
+<!-- Authentication Actions -->
+<section class="flex flex-col gap-4 w-full">
+<!-- Primary Action -->
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container rounded-full font-label-md text-label-md flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container-lowest">
+<span class="material-symbols-outlined text-[20px]">login</span>
+                Masuk dengan Akun
+            </button>
+<!-- Secondary Action with Yellow Accent Context -->
+<button class="w-full h-12 bg-transparent border border-outline-variant hover:border-secondary hover:bg-secondary-fixed/10 text-on-surface rounded-full font-label-md text-label-md flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-surface-container-lowest group">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary text-[20px] transition-colors">person_add</span>
+                Daftar Baru
+            </button>
+</section>
+<!-- Footer / Legal -->
+<footer class="mt-8 text-center">
+<p class="font-body-sm text-body-sm text-outline">
+                Sistem pendeteksi manipulasi deepfake kelas medis.
+            </p>
+</footer>
+</main>
+</body></html>

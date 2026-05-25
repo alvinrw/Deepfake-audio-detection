@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Setelan - DeepGuard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-container-high": "#222a3d",
+                      "inverse-on-surface": "#283044",
+                      "on-primary-fixed": "#001f24",
+                      "primary-container": "#00e5ff",
+                      "on-secondary": "#003824",
+                      "on-secondary-fixed": "#002113",
+                      "on-surface": "#dae2fd",
+                      "inverse-surface": "#dae2fd",
+                      "tertiary-fixed-dim": "#ffb2b7",
+                      "on-tertiary": "#67001b",
+                      "error-container": "#93000a",
+                      "primary": "#c3f5ff",
+                      "secondary-fixed-dim": "#4edea3",
+                      "primary-fixed": "#9cf0ff",
+                      "on-tertiary-fixed-variant": "#92002a",
+                      "inverse-primary": "#006875",
+                      "tertiary-container": "#ffc1c4",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdadb",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary": "#ffe7e8",
+                      "on-surface-variant": "#bac9cc",
+                      "surface-bright": "#31394d",
+                      "background": "#0b1326",
+                      "on-secondary-container": "#00311f",
+                      "primary-fixed-dim": "#00daf3",
+                      "on-primary-fixed-variant": "#004f58",
+                      "surface-variant": "#2d3449",
+                      "secondary": "#4edea3",
+                      "outline-variant": "#3b494c",
+                      "on-tertiary-container": "#b40036",
+                      "error": "#ffb4ab",
+                      "on-primary": "#00363d",
+                      "surface-container-low": "#131b2e",
+                      "surface-container-highest": "#2d3449",
+                      "surface-tint": "#00daf3",
+                      "surface-container": "#171f33",
+                      "on-background": "#dae2fd",
+                      "on-primary-container": "#00626e",
+                      "outline": "#849396",
+                      "surface": "#0b1326",
+                      "surface-container-lowest": "#060e20",
+                      "secondary-container": "#00a572",
+                      "surface-dim": "#0b1326",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed": "#40000d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding": "24px",
+                      "section-gap": "40px",
+                      "gutter": "16px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest'); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant'); 
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline'); 
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col relative pb-[100px] md:pb-0 md:pl-24">
+<!-- Desktop SideNav (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-24 bg-surface-container/80 backdrop-blur-2xl border-r border-white/10 z-50 py-8 items-center justify-between">
+<div class="flex flex-col items-center gap-8">
+<div class="w-12 h-12 flex items-center justify-center rounded-xl bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<div class="flex flex-col gap-6 w-full px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-all py-3 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-caps text-label-caps">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-all py-3 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">radar</span>
+<span class="font-label-caps text-label-caps">Deteksi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl py-3 shadow-[0_0_15px_rgba(0,229,255,0.2)]" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-caps text-label-caps">Setelan</span>
+</a>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</nav>
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden bg-surface/60 backdrop-blur-xl fixed top-0 left-0 w-full z-50 border-b border-white/10 shadow-sm flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center text-primary active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="shield_lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary">DeepGuard</h1>
+<div class="flex items-center text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- TopAppBar (Desktop - Simplified for Settings context) -->
+<header class="hidden md:flex h-24 px-10 items-center justify-between sticky top-0 bg-background/90 backdrop-blur-md z-40 border-b border-white/5">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Setelan Sistem</h1>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Analis Forensik</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">ID: DG-7782</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-[800px] mx-auto px-container-padding md:px-10 pt-[88px] md:pt-10 pb-section-gap flex flex-col gap-section-gap">
+<!-- Profile Section / Header -->
+<section class="flex flex-col md:flex-row items-center md:items-start gap-gutter bg-surface-container-low p-6 rounded-xl border border-white/10 backdrop-blur-xl relative overflow-hidden">
+<!-- Decorative Glow -->
+<div class="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-surface-container-highest border-2 border-primary/30 flex items-center justify-center relative shrink-0">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<button class="absolute bottom-0 right-0 w-8 h-8 bg-surface-container border border-outline-variant rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left flex-1">
+<h2 class="font-title-md text-title-md text-on-surface mb-1">Pengaturan Profil</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Kelola identitas dan preferensi keamanan Anda.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary/20 font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> Terverifikasi
+                    </span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+                        Pro Tier
+                    </span>
+</div>
+</div>
+</section>
+<!-- Settings List (Bento-style Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- AI Model Preferences -->
+<a class="group bg-surface-container-low hover:bg-surface-container border border-white/5 hover:border-primary/30 transition-all rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Preferensi Model AI</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sesuaikan sensitivitas dan versi model deteksi.</p>
+</div>
+</a>
+<!-- Account Security -->
+<a class="group bg-surface-container-low hover:bg-surface-container border border-white/5 hover:border-secondary/30 transition-all rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border border-white/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 group-hover:text-secondary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Keamanan Akun</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Kata sandi, autentikasi 2 faktor, sesi aktif.</p>
+</div>
+</a>
+<!-- Language & Appearance (Full width spanning) -->
+<div class="md:col-span-2 bg-surface-container-low border border-white/5 rounded-xl flex flex-col divide-y divide-white/5">
+<!-- Language -->
+<a class="group p-5 flex items-center justify-between hover:bg-surface-container/50 transition-colors" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Bahasa</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Indonesia (ID)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 transition-all">chevron_right</span>
+</a>
+<!-- Dark Mode Toggle -->
+<div class="p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Mode Gelap</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tema antarmuka sistem</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-outline-variant peer-checked:border-primary"></div>
+</label>
+</div>
+</div>
+<!-- About DeepGuard -->
+<a class="group md:col-span-2 bg-surface-container-low hover:bg-surface-container border border-white/5 transition-all rounded-xl p-5 flex items-center justify-between" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Tentang DeepGuard</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Versi 2.4.1 (Build 8892)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 transition-all">chevron_right</span>
+</a>
+</section>
+<!-- Logout Action -->
+<div class="mt-4 flex justify-center md:justify-start">
+<button class="flex items-center gap-2 px-6 py-3 rounded-lg border border-error/20 bg-error-container/10 hover:bg-error-container/20 text-error font-label-caps text-label-caps transition-colors w-full md:w-auto justify-center group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">logout</span>
+                Keluar dari Sistem
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface-container/80 backdrop-blur-2xl fixed bottom-0 left-0 w-full z-50 rounded-t-xl shadow-[0_-10px_30px_rgba(0,218,243,0.1)] flex justify-around items-center h-20 px-6 pb-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="radar">radar</span>
+<span class="font-label-caps text-label-caps">Deteksi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-1 shadow-[0_0_15px_rgba(0,229,255,0.2)] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-caps text-label-caps">Setelan</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeepGuard - Detection Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-secondary-fixed-variant": "#544600",
+                        "outline-variant": "#c3c5d9",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-fixed": "#001452",
+                        "on-background": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bfc6dc",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#3f4759",
+                        "inverse-primary": "#b7c4ff",
+                        "tertiary-container": "#5e6679",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-container": "#dfe3ff",
+                        "surface-dim": "#d9dadb",
+                        "on-surface-variant": "#434656",
+                        "surface": "#f8f9fa",
+                        "tertiary": "#464e60",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary": "#003ec7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "on-tertiary-container": "#dde4fb",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#dbe2f9",
+                        "surface-tint": "#004ced",
+                        "on-tertiary-fixed": "#141b2c",
+                        "on-secondary-container": "#6f5c00",
+                        "primary-container": "#0052ff",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#221b00",
+                        "background": "#f8f9fa",
+                        "outline": "#737688",
+                        "secondary-fixed": "#ffe170",
+                        "secondary-container": "#fdd400",
+                        "secondary": "#705d00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-md": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes progress-fill {
+            from { stroke-dashoffset: 282.74; }
+            to { stroke-dashoffset: 5.65; } /* 98% of 282.74 */
+        }
+        .animate-progress {
+            animation: progress-fill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            stroke-dasharray: 282.74;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<header class="w-full top-0 sticky bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-margin-mobile h-16 w-full z-40">
+<div class="cursor-pointer active:opacity-70 hover:bg-surface-container-high transition-colors p-2 -ml-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary absolute left-1/2 transform -translate-x-1/2 tracking-tight">DeepGuard</h1>
+<div class="cursor-pointer active:opacity-70 hover:bg-surface-container-high transition-colors rounded-full overflow-hidden w-8 h-8 border border-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking directly at the camera. The lighting is studio-quality, soft and even, highlighting facial features naturally. The background is a clean, neutral gray to ensure the focus remains entirely on the individual. The overall aesthetic is clean, modern, and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS9_2K8K4OU_LtcvYnjKjdIRJ9DziX1jL8RUB2PLJs2-yEfgKeQt1cgXDE0Nkz4DiU8BNIcxoFUdJ_pO5wEXj21SszIDOkO__n_GlMpfJqkUVz-6sGyVXB-mr5TdJzLVURh_X_DxAsJsQd3Tbq2T5-0CGp7dca7GqVaaC4C-oVytvY4uVz06RoTtWUKPlizKXQgqu5-dsTyL7l52jz_9Ryniu7dJi67gc-pYReT51ThNeZ7rujZxllFnbNI03BAOVOEvagCt3B64s"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center pt-8 pb-32 px-margin-mobile w-full max-w-container-max mx-auto">
+<div class="mb-4 inline-flex items-center gap-2 bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Analysis Complete</span>
+</div>
+<div class="relative w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden border-2 border-primary shadow-[0_8px_32px_rgba(0,62,199,0.15)] mb-8">
+<img alt="Scanned Media Fragment" class="w-full h-full object-cover grayscale-[20%]" data-alt="A close-up portrait of a professional woman in a bright, modern office setting. She is wearing a dark blazer and has a subtle, confident smile. The image is crisp and clear, demonstrating high resolution. The lighting is natural and flattering, suggesting a real-world scenario being analyzed by an AI system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGDLMaZJ7ea3vJtijbXlz6ht4GFK-pJ7lJhJZuHH7uqQghC_jsiXjzi7L1vt4eoFtPCh_xAmGezmBh9OzI_-QxFuZbvrkcxjXsdRg6AMTFgzqNGvYTug0_AID9d2DrBPdDFK0nC4QOCWT_Em-dkLpjGHkPaNA1r1Daj2dE2UQoMyz_HpV5_c5p0gAJH8ZkfY-j8WMZ6BndclmYthte7aQBWbYz3jzvt0iRaMINVFmL_8RGxTdABkoMb5wy-IwIYWfG9qjhGFL1Rw0"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-2xl pointer-events-none"></div>
+<div class="absolute bottom-1.5 right-1.5 bg-surface-container-lowest rounded-full p-1 shadow-sm border border-outline-variant/50">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="relative w-56 h-56 md:w-64 md:h-64 mb-10 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90 drop-shadow-sm" viewbox="0 0 100 100">
+<circle class="stroke-surface-container-highest" cx="50" cy="50" fill="transparent" r="45" stroke-width="3"></circle>
+<circle class="stroke-primary animate-progress" cx="50" cy="50" fill="transparent" r="45" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-display-lg text-display-lg text-primary tabular-nums tracking-tighter">98<span class="font-headline-md text-headline-md text-primary/80">%</span></span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-0.5">Otentik</span>
+</div>
+</div>
+<div class="w-full max-w-md grid grid-cols-2 gap-3 mb-12">
+<div class="bg-surface-bright border border-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[18px] opacity-80">speed</span>
+<span class="font-label-sm text-label-sm">Latency</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-medium tabular-nums">0.82s</span>
+</div>
+<div class="bg-surface-bright border border-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[18px] opacity-80">memory</span>
+<span class="font-label-sm text-label-sm">AI Model</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">DG-Vision v4</span>
+</div>
+<div class="bg-surface-bright border border-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[18px] opacity-80">aspect_ratio</span>
+<span class="font-label-sm text-label-sm">Resolution</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">1080p HD</span>
+</div>
+<div class="bg-surface-bright border border-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:bg-surface-container-lowest transition-colors relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/20"></div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[18px] opacity-80">radar</span>
+<span class="font-label-sm text-label-sm">Confidence</span>
+</div>
+<span class="font-body-lg text-body-lg text-primary font-medium">Sangat Tinggi</span>
+</div>
+</div>
+<div class="w-full max-w-md flex flex-col gap-3 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3.5 rounded-full hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center gap-2 shadow-sm active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+                Scan Baru
+            </button>
+<button class="w-full bg-transparent border border-outline-variant text-on-surface font-label-md text-label-md py-3.5 rounded-full hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                Bagikan Laporan
+            </button>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest border-t border-outline-variant flat no shadows md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-base py-1 hover:bg-surface-container-high transition-all active:scale-95 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-1">Beranda</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 hover:bg-primary-fixed transition-all active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-bold">Deteksi</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-base py-1 hover:bg-surface-container-high transition-all active:scale-95 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-1">Setelan</span>
+</div>
+</nav>
+</body></html>
